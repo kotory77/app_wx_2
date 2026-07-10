@@ -54,8 +54,3 @@
   </view>
 
 </view>
-
-<!-- 隐藏画布，仅用于 getImageData 读取像素数据 -->
- <!-- 移到视口左上方（-1200px），完全在视口之外 -> 不会撑出水平滚动条 -->
- <!-- 距离视口仅 1200px（不是 9999px），渲染引擎正常合成，getImageData 不受影响 -->
- <canvas type="2d" id="imgCanvas" width="1200" height="1200" style="position:fixed;top:-1200px;left:-1200px;width:1200px;height:1200px;"></canvas>
