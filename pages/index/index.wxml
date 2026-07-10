@@ -1,0 +1,56 @@
+<view class="page-wrap">
+  <!-- 顶部操作卡片 -->
+  <view class="card upload-card">
+    <button bindtap="uploadImage" class="upload-btn">上传图片</button>
+  </view>
+
+  <!-- 原图预览卡片 -->
+  <view wx:if="{{imgSrc}}" class="card preview-card">
+    <text class="card-title">原图预览</text>
+    <image src="{{imgSrc}}" class="preview-img" mode="aspectFit"></image>
+  </view>
+
+  <!-- 直方图 + 准确性校验面板 -->
+  <view wx:if="{{showHistogram}}" class="card hist-card">
+    <text class="card-title">256×100 黑白直方图</text>
+    <view class="cost-text">
+      生成耗时：{{costTime}}ms
+      <text wx:if="{{costTime <= 300}}" class="tag-normal">达标</text>
+      <text wx:else class="tag-warn">超时</text>
+    </view>
+    <!-- 直接使用 Canvas 绘制直方图，代替 canvasToTempFilePath 导出 -->
+    <!-- 用 wrapper 承载 border + overflow:hidden，避免 Canvas 自身 box-sizing 不生效导致的溢出 -->
+    <view class="hist-canvas-wrap">
+      <canvas type="2d" id="displayCanvas" class="hist-canvas"></canvas>
+    </view>
+
+    <!-- 直方图准确性校验区域 -->
+    <view class="check-panel">
+      <text class="check-title">直方图准确性校验</text>
+      <view class="check-row">
+        <text class="label">原图总像素：</text>
+        <text class="value">{{totalPixelCount}}</text>
+      </view>
+      <view class="check-row">
+        <text class="label">遍历统计像素总和：</text>
+        <text class="value">{{statSum}}</text>
+      </view>
+      <view class="check-row">
+        <text class="label">最小灰度值：</text>
+        <text class="value">{{minGray}}</text>
+      </view>
+      <view class="check-row">
+        <text class="label">最大灰度值：</text>
+        <text class="value">{{maxGray}}</text>
+      </view>
+      <view class="check-row">
+        <text class="label">峰值灰度(像素最多)：</text>
+        <text class="value">{{peakGray}}，数量：{{maxCount}}</text>
+      </view>
+      <view class="check-result {{isAccurate ? 'success' : 'error'}}">
+        {{isAccurate ? '校验通过：统计结果准确' : '校验异常：像素统计存在误差'}}
+      </view>
+    </view>
+  </view>
+
+</view>
